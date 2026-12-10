@@ -1,11 +1,11 @@
 {
-  "versi": "0.4",
-  "kode_terbaru": 4,
+  "versi": "0.5",
+  "kode_terbaru": 5,
   "kode_minimal": 1,
-  "ukuran": "34 KB",
+  "ukuran": "37 KB",
   "unduh": "https://drive.google.com/file/d/1SgvUs6xRxiSLPSMRZQduL-kcCbX_mVTc/view?usp=sharing",
   "catatan": [
-    "Pemberitahuan otomatis bila ada versi baru",
-    "Header dengan logo sekolah"
+    "Soal ditutup sampai layar disematkan saat sesi ujian",
+    "Alarm keras bila menolak sematan atau meninggalkan ujian"
   ]
 }
