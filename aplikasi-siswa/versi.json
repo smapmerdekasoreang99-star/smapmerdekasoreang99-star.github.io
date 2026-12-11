@@ -1,11 +1,11 @@
 {
-  "versi": "0.5",
-  "kode_terbaru": 5,
+  "versi": "0.6",
+  "kode_terbaru": 6,
   "kode_minimal": 1,
   "ukuran": "37 KB",
   "unduh": "https://drive.google.com/file/d/1SgvUs6xRxiSLPSMRZQduL-kcCbX_mVTc/view?usp=sharing",
   "catatan": [
-    "Soal ditutup sampai layar disematkan saat sesi ujian",
-    "Alarm keras bila menolak sematan atau meninggalkan ujian"
+    "Menu baru: Latihan Rutin, Asesmen, Perpustakaan",
+    "Keterangan setiap aplikasi diperjelas"
   ]
 }
