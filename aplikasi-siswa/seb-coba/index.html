@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aplikasi Siswa Merdeka</title>
+<meta name="apple-mobile-web-app-title" content="Aplikasi Siswa Merdeka">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1f2a24">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="icon" href="logo.png">
+<!-- Beranda "Aplikasi Siswa Merdeka" untuk iPhone/iPad & laptop (Safe Exam Browser). Android memakai APK.
+     Dipasang di beranda/aplikasi-siswa/seb/ bersama berkas .seb hasil buat-seb.js (folder "- untuk situs"). -->
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Roboto,sans-serif;background:#f6f4ee;color:#1d1d1b}
+header{background:#1f2a24;color:#fff;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;gap:12px}
+header img{height:56px;width:auto;flex:none}
+header .judul{height:56px;display:flex;flex-direction:column;justify-content:space-between}
+header h1{margin:0;font-size:23px;line-height:28px;font-weight:700}header p{margin:0;font-size:15px;line-height:24px;color:#e8d98a}
+main{padding:14px;max-width:640px;margin:0 auto;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#6b6b63;margin:18px 4px 4px}
+.ket{font-size:13px;color:#6b6b63;margin:0 4px 8px;line-height:1.4}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+a.ap{display:flex;gap:12px;align-items:center;padding:12px;background:#fff;border:1px solid #e3dfd3;border-radius:14px;text-decoration:none;color:inherit}
+a.ap:active{transform:translateY(1px);background:#fbfaf6}
+a.ap img{width:48px;height:48px;border-radius:12px;flex:none;background:#eee}
+a.ap span{flex:1;min-width:0}
+a.ap b{display:block;font-size:16px}a.ap small{display:block;font-size:13px;color:#5d5d55;line-height:1.35;margin-top:2px}
+.tag{font-style:normal;flex:none;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:999px}
+.kunci{background:#1f2a24;color:#e8d98a}.web{background:#e6efe8;color:#1f6b3d}
+details{background:#fff;border:1px solid #e3dfd3;border-radius:14px;padding:12px 14px;margin-top:18px}
+summary{font-weight:600;cursor:pointer}
+details ol{margin:10px 0 0;padding-left:20px;line-height:1.55;font-size:14.5px}
+details a{color:#1f5a8a}
+.android{display:none;background:#fff4d6;border:1px solid #e3c96b;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:4px}
+footer{font-size:12px;color:#8a8a80;text-align:center;padding:18px}
+</style></head><body>
+<header><img src="logo.png" alt="Logo SMA Plus Merdeka Soreang"><div class="judul"><h1>Aplikasi Siswa</h1><p>SMA Plus Merdeka Soreang</p></div></header>
+<main>
+<p class="android" id="android">Kamu memakai Android. Pakai <b>Aplikasi Siswa (APK)</b> dari sekolah, bukan halaman ini.</p>
+
+<h2>Sesi Kelas &amp; Ujian</h2>
+<p class="ket">Dibuka dengan <b>Safe Exam Browser</b>. Layar terkunci sampai pengawas/guru memasukkan sandi keluar.</p>
+<ul>
+<li><a class="ap" data-seb="matematika-dasar"><img src="https://smapmerdekasoreang99-star.github.io/matematika_dasar/assets/ikon-192.png" alt=""><span><b>Matematika Dasar</b><small>Latihan perhitungan dasar secara bertahap</small></span><i class="tag kunci">terkunci</i></a></li>
+<li><a class="ap" data-seb="english-reading"><img src="https://smapmerdekasoreang99-star.github.io/english_reading/assets/ikon-192.png" alt=""><span><b>English Reading</b><small>Latihan membaca &amp; mendengarkan bahasa Inggris</small></span><i class="tag kunci">terkunci</i></a></li>
+<li><a class="ap" data-seb="literasi-indonesia"><img src="https://smapmerdekasoreang99-star.github.io/literasi_indonesia/assets/ikon-192.png?v=2" alt=""><span><b>Literasi Indonesia</b><small>Latihan memahami bacaan bahasa Indonesia</small></span><i class="tag kunci">terkunci</i></a></li>
+<li><a class="ap" data-seb="asesmen-guru"><img src="https://smapmerdekasoreang99-star.github.io/Tryout_Guru/assets/ikon-192.png" alt=""><span><b>Asesmen Guru</b><small>Penilaian harian guru mata pelajaran</small></span><i class="tag kunci">terkunci</i></a></li>
+<li><a class="ap" data-seb="tryout-umum"><img src="https://smapmerdekasoreang99-star.github.io/Tryout_Guru/assets/ikon-192.png" alt=""><span><b>Tryout Umum</b><small>Tryout TKA / SNBT mingguan pada jam mata pelajaran</small></span><i class="tag kunci">terkunci</i></a></li>
+<li><a class="ap" data-seb="asesmen-bersama"><img src="https://smapmerdekasoreang99-star.github.io/Tryout_Guru/assets/ikon-192.png" alt=""><span><b>Asesmen Bersama</b><small>Penilaian sumatif akhir semester</small></span><i class="tag kunci">terkunci</i></a></li>
+</ul>
+
+<h2>Latihan Mandiri</h2>
+<p class="ket">Latihan di rumah atau di luar sesi kelas. Terbuka di browser biasa, tidak terkunci.</p>
+<ul>
+<li><a class="ap" href="https://smapmerdekasoreang99-star.github.io/matematika_dasar/"><img src="https://smapmerdekasoreang99-star.github.io/matematika_dasar/assets/ikon-192.png" alt=""><span><b>Matematika Dasar</b><small>Latihan mandiri</small></span><i class="tag web">web</i></a></li>
+<li><a class="ap" href="https://smapmerdekasoreang99-star.github.io/english_reading/"><img src="https://smapmerdekasoreang99-star.github.io/english_reading/assets/ikon-192.png" alt=""><span><b>English Reading</b><small>Latihan mandiri</small></span><i class="tag web">web</i></a></li>
+<li><a class="ap" href="https://smapmerdekasoreang99-star.github.io/literasi_indonesia/"><img src="https://smapmerdekasoreang99-star.github.io/literasi_indonesia/assets/ikon-192.png?v=2" alt=""><span><b>Literasi Indonesia</b><small>Latihan mandiri</small></span><i class="tag web">web</i></a></li>
+</ul>
+
+<h2>Perpustakaan</h2>
+<ul>
+<li><a class="ap" href="https://smapmerdekasoreang99-star.github.io/sarana_prasarana/?pinjam"><img src="https://smapmerdekasoreang99-star.github.io/sarana_prasarana/assets/ikon-192.png" alt=""><span><b>Pinjam Buku</b><small>Peminjaman dan pengembalian buku perpustakaan</small></span><i class="tag web">web</i></a></li>
+</ul>
+
+<details id="cara"><summary>Pertama kali? Pasang Safe Exam Browser</summary>
+<ol>
+<li><b>iPhone/iPad:</b> pasang <a href="https://apps.apple.com/app/safeexambrowser/id1155002964">SafeExamBrowser</a> dari App Store (gratis, pengembang ETH Zürich).</li>
+<li><b>Laptop Windows/Mac:</b> unduh dari <a href="https://safeexambrowser.org/download_en.html">safeexambrowser.org</a>, lalu pasang. Bisa juga mengunduh <a href="Aplikasi-Siswa-Merdeka.zip">folder Aplikasi Siswa Merdeka</a> dan menyimpannya di Desktop.</li>
+<li><b>iPhone:</b> simpan halaman ini lewat <b>Bagikan → Tambahkan ke Layar Utama</b>, agar ikonnya selalu ada.</li>
+<li>Saat sesi kelas/ujian, ketuk aplikasinya di bagian <b>Sesi Kelas &amp; Ujian</b>, lalu setujui “Mulai ujian?”.</li>
+</ol>
+</details>
+</main>
+<footer>Aplikasi Siswa Merdeka · Safe Exam Browser</footer>
+<script>
+// Tautan sebs:// dibuat dari alamat halaman ini, jadi berkas .seb selalu diambil dari folder yang sama di situs.
+(function(){
+  var dasar = location.href.replace(/[#?].*$/, "").replace(/[^\/]*$/, "");
+  var aman = dasar.replace(/^https:/, "sebs:").replace(/^http:/, "seb:");
+  document.querySelectorAll("[data-seb]").forEach(function(a){ a.href = aman + a.getAttribute("data-seb") + ".seb"; });
+  if (/Android/i.test(navigator.userAgent)) document.getElementById("android").style.display = "block";
+  if (/SEB\//.test(navigator.userAgent)) document.getElementById("cara").style.display = "none";
+})();
+</script>
+</body></html>
