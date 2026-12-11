@@ -1,11 +1,12 @@
 {
-  "versi": "0.7",
-  "kode_terbaru": 7,
+  "versi": "0.8",
+  "kode_terbaru": 8,
   "kode_minimal": 1,
   "ukuran": "38 KB",
   "unduh": "https://drive.google.com/file/d/1SgvUs6xRxiSLPSMRZQduL-kcCbX_mVTc/view?usp=sharing",
   "catatan": [
-    "Wajib Aplikasi Siswa: sesi kelas Matdas, Literasi, dan English Reading bisa diwajibkan lewat aplikasi ini",
-    "Keamanan aplikasi ditingkatkan"
+    "Petunjuk sematan layar lebih jelas (contoh tombol Got it / Mengerti)",
+    "Tombol Batal untuk kembali ke beranda bila salah membuka ujian",
+    "Wajib Aplikasi Siswa kini juga berlaku untuk Tryout Guru, Asesmen Bersama, dan Tes Kemajuan"
   ]
 }
