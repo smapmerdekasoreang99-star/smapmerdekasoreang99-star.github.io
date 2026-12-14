@@ -36,7 +36,7 @@ footer{font-size:12px;color:#8a8a80;text-align:center;padding:18px}
 <header><img src="logo.png" alt="Logo SMA Plus Merdeka Soreang"><div class="judul"><h1>Aplikasi Siswa</h1><p>SMA Plus Merdeka Soreang</p></div></header>
 <main>
 <p class="android" id="android">Kamu memakai Android. Pakai <b>Aplikasi Siswa (APK)</b> dari sekolah, bukan halaman ini.</p>
-<p class="ios" id="ios">iPhone/iPad <b>belum bisa</b> dipakai untuk sesi yang wajib memakai aplikasi. Beri tahu guru atau pengawas. Latihan mandiri di bawah tetap bisa dibuka.</p>
+<p class="ios" id="ios"><b>iPhone/iPad:</b> pasang dulu <a href="https://apps.apple.com/app/safeexambrowser/id1155002964">SafeExamBrowser dari App Store</a> (gratis, pengembang ETH Zürich). Sesudah itu ketuk aplikasinya di bawah dan setujui bila diminta membuka Safe Exam Browser atau mengunci layar.</p>
 <p class="ket" id="syarat">Untuk <b>laptop/komputer Windows</b>. Mac masih diuji untuk sesi yang wajib memakai aplikasi: coba dulu sebelum hari ujian, dan beri tahu guru bila ditolak. Pasang dulu Safe Exam Browser versi 3 atau lebih baru (lihat “Pertama kali?” di bawah).</p>
 
 <section id="ujian">
@@ -67,6 +67,7 @@ footer{font-size:12px;color:#8a8a80;text-align:center;padding:18px}
 
 <details id="cara"><summary>Pertama kali? Pasang Safe Exam Browser</summary>
 <ol>
+<li><b>iPhone/iPad:</b> pasang <a href="https://apps.apple.com/app/safeexambrowser/id1155002964">SafeExamBrowser</a> dari App Store. Simpan halaman ini lewat <b>Bagikan → Tambahkan ke Layar Utama</b> agar mudah dibuka lagi.</li>
 <li><b>Laptop Windows/Mac:</b> unduh dari <a href="https://safeexambrowser.org/download_en.html">safeexambrowser.org</a>, lalu pasang. Bisa juga mengunduh <a href="Aplikasi-Siswa-Merdeka.zip">folder Aplikasi Siswa Merdeka</a> dan menyimpannya di Desktop.</li>
 <li>Saat sesi kelas/ujian, ketuk aplikasinya di bagian <b>Sesi Kelas &amp; Ujian</b>, lalu izinkan browser membuka Safe Exam Browser.</li>
 <li><b>Selesai:</b> tekan <b>Selesai, tutup aplikasi</b> di layar hasil atau layar akhir sesi. Untuk keluar sebelum selesai, pengawas/guru mengetik sandinya.</li>
@@ -81,9 +82,8 @@ footer{font-size:12px;color:#8a8a80;text-align:center;padding:18px}
   var aman = dasar.replace(/^https:/, "sebs:").replace(/^http:/, "seb:");
   document.querySelectorAll("[data-seb]").forEach(function(a){ a.href = aman + a.getAttribute("data-seb") + ".seb"; });
   if (/Android/i.test(navigator.userAgent)) { document.getElementById("android").style.display = "block"; document.getElementById("syarat").style.display = "none"; }
-  // iPhone/iPad belum lolos uji: bagian terkunci disembunyikan (buka ?uji untuk mencobanya)
-  if (/iPhone|iPad/i.test(navigator.userAgent) && !/[?&]uji/.test(location.search)) ["ujian", "syarat", "cara"].forEach(function(i){ document.getElementById(i).style.display = "none"; });
-  if (/iPhone|iPad/i.test(navigator.userAgent)) document.getElementById("ios").style.display = "block";
+  // iPhone lolos uji sesi wajib 14 Des 2026 (laporan user)
+  if (/iPhone|iPad/i.test(navigator.userAgent)) { document.getElementById("ios").style.display = "block"; document.getElementById("syarat").style.display = "none"; }
   if (/SEB\//.test(navigator.userAgent)) document.getElementById("cara").style.display = "none";
 })();
 </script>
