@@ -1,12 +1,12 @@
 {
-  "versi": "0.8",
-  "kode_terbaru": 8,
+  "versi": "0.9",
+  "kode_terbaru": 9,
   "kode_minimal": 7,
-  "ukuran": "38 KB",
+  "ukuran": "42 KB",
   "unduh": "https://drive.google.com/file/d/1SgvUs6xRxiSLPSMRZQduL-kcCbX_mVTc/view?usp=sharing",
   "catatan": [
-    "Petunjuk sematan layar lebih jelas (contoh tombol Got it / Mengerti)",
-    "Tombol Batal untuk kembali ke beranda bila salah membuka ujian",
-    "Wajib Aplikasi Siswa kini juga berlaku untuk Tryout Guru, Asesmen Bersama, dan Tes Kemajuan"
+    "Internet terputus: aplikasi menyambung sendiri, tidak perlu ditutup",
+    "Aplikasi tidak tertutup sendiri saat memori HP penuh di tengah ujian",
+    "Perbaikan untuk HP Android 7 dan 8 yang selalu ditolak masuk"
   ]
 }
