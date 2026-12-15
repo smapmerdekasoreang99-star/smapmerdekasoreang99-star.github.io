@@ -139,7 +139,7 @@ footer{font-size:12px;color:#8a8a80;text-align:center;padding:18px}
  document.querySelectorAll("a.tulis").forEach(function(a){ a.textContent = location.host + a.getAttribute("href"); });
  if (!id) return;
  var el = document.getElementById(id), wadah = document.getElementById("perangkat");
- el.classList.add("cocok"); el.open = true; wadah.insertBefore(el, wadah.firstChild);
+ el.classList.add("cocok"); wadah.insertBefore(el, wadah.firstChild);
 })();
 </script>
 </body></html>
