@@ -37,6 +37,9 @@ ol{margin:4px 0 0;padding-left:22px;font-size:15px;line-height:1.5}ol li{margin:
 .tombol.kedua{background:#fff;color:#1f2a24;border:2px solid #1f2a24}
 .nomor{flex:none;width:24px;height:24px;border-radius:50%;background:#e8d98a;color:#1f2a24;font-size:14px;display:grid;place-items:center}
 .kedua .nomor{background:#1f2a24;color:#e8d98a}
+.kasus{display:flex;align-items:center;gap:8px;margin:18px 0 0;font-weight:700;font-size:15.5px;color:#1f2a24}
+.kasus:first-of-type{margin-top:4px}
+.kasus span{flex:none;width:24px;height:24px;border-radius:7px;background:#1f2a24;color:#e8d98a;font-size:13px;display:grid;place-items:center}
 .catat{background:#fff4d6;border:1px solid #e3c96b;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;margin-top:12px}
 .panduan{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .panduan .tombol{margin-top:0}
@@ -77,20 +80,30 @@ footer{font-size:12px;color:#8a8a80;text-align:center;padding:18px}
    <li>Saat sesi: ketuk ikon itu, pilih aplikasinya, lalu ketuk <b>Buka</b> bila ditanya membuka SafeExamBrowser.</li>
   </ol>
   <div class="catat">Di iPad, halaman aplikasi sekolah kadang menulis “untuk laptop”. Abaikan: tetap pakai SafeExamBrowser dari App Store.</div>
+  <div class="catat"><b>Pembaruan dari sekolah:</b> tidak perlu melakukan apa-apa. Setiap kali aplikasi dibuka dari ikon di Layar Utama, pengaturan terbaru diambil sendiri. Agar peringatan terdengar, matikan mode <b>senyap</b> dan besarkan volume sebelum sesi.</div>
  </div>
 </details>
 
 <details class="alat" id="windows">
  <summary><span class="ikon">💻</span><span class="t"><b>Laptop / PC Windows <em class="milikmu">Perangkatmu</em></b><small>Safe Exam Browser versi 3 atau lebih baru</small></span><span class="panah">›</span></summary>
  <div class="isi">
-  <a class="tombol" href="https://safeexambrowser.org/download_en.html"><span class="nomor">1</span>Unduh SEB, pilih Windows</a>
-  <a class="tombol kedua" href="/aplikasi-siswa/seb/"><span class="nomor">2</span>Buka aplikasi sekolah</a>
+  <!-- 15 Des 2026: satu pemasang untuk semua keadaan: memasang Safe Exam Browser bila belum ada, membuat ikon
+       Aplikasi Siswa di Desktop, dan memindah folder/berkas .seb lama ke Recycle Bin (apk_siswa/seb/buat-pemasang.js). -->
+  <p class="kasus"><span>✓</span>Satu pemasang untuk semuanya</p>
+  <a class="tombol" href="/aplikasi-siswa/seb/Pasang-Aplikasi-Siswa.zip"><span class="nomor">1</span>Unduh pemasang Aplikasi Siswa</a>
   <ol>
-   <li>Pasang Safe Exam Browser (perlu izin administrator; laptop sekolah: minta operator).</li>
-   <li>Buka <b>aplikasi sekolah</b> di Chrome/Edge, simpan sebagai bookmark.</li>
-   <li>Saat sesi: klik aplikasinya, lalu <b>Buka</b> bila browser bertanya.</li>
+   <li>Buka berkas yang baru diunduh, lalu <b>klik dua kali</b> <b>Pasang Aplikasi Siswa</b>.</li>
+   <li>Bila Windows bertanya atau menahan: klik <b>Jalankan</b> / <b>Info lainnya → Tetap jalankan</b> / <b>Ya</b>.</li>
+   <li>Ikuti jendela yang muncul. Bila Safe Exam Browser belum ada, pemasang mengunduh dan memasangnya sendiri (beberapa menit, jangan ditutup).</li>
+   <li>Muncul tulisan <b>SELESAI</b> → di Desktop ada ikon <b>Aplikasi Siswa</b>. Saat sesi: buka ikon itu, lalu klik dua kali aplikasinya.</li>
   </ol>
-  <a class="tombol kedua" href="/aplikasi-siswa/seb/Aplikasi-Siswa-Merdeka.zip">Cara lain: folder untuk Desktop (ZIP)</a>
+  <div class="catat" style="margin-top:6px">Laptop sekolah atau laptop kantor: memasang Safe Exam Browser perlu izin administrator, minta bantuan operator.<br>
+   Menjalankan pemasang lagi <b>aman</b>: ikon diperbarui, folder & berkas <b>.seb</b> lama dipindah ke Recycle Bin.</div>
+
+  <p class="kasus"><span>↻</span>Pembaruan dari sekolah</p>
+  <div class="catat" style="margin-top:6px">Sudah memakai ikon <b>Aplikasi Siswa</b>? <b>Tidak perlu melakukan apa-apa</b>, karena setiap dibuka pengaturan terbaru diambil sendiri dari situs sekolah.<br>
+   Muncul pesan <b>“berkas Safe Exam Browser tidak dikenali”</b>, atau masih membuka berkas .seb lama? Jalankan pemasang di atas sekali lagi.</div>
+  <a class="tombol kedua" href="/aplikasi-siswa/seb/">Cara lain: buka aplikasi sekolah di browser</a>
  </div>
 </details>
 
@@ -101,9 +114,10 @@ footer{font-size:12px;color:#8a8a80;text-align:center;padding:18px}
   <a class="tombol kedua" href="/aplikasi-siswa/seb/"><span class="nomor">2</span>Buka aplikasi sekolah</a>
   <ol>
    <li>Buka berkas <b>.dmg</b>, seret Safe Exam Browser ke <b>Applications</b>, buka sekali lalu tutup.</li>
-   <li>Buka <b>aplikasi sekolah</b> di Safari, simpan sebagai bookmark.</li>
+   <li>Buka <b>aplikasi sekolah</b> di Safari, lalu menu <b>File → Add to Dock</b> (macOS Sonoma ke atas) agar ada ikon <b>Aplikasi Siswa</b> di Dock. macOS lama: simpan sebagai bookmark.</li>
    <li>Saat sesi: klik aplikasinya, lalu <b>Izinkan</b> bila browser bertanya.</li>
   </ol>
+  <div class="catat"><b>Pembaruan dari sekolah:</b> tidak perlu memasang ulang. Selalu buka dari ikon di Dock / bookmark <b>aplikasi sekolah</b>: pengaturan terbaru diambil sendiri. Masih menyimpan berkas <b>.seb</b> lama di Mac? Hapus, karena berkas lama tidak diterima lagi.</div>
  </div>
 </details>
 </div>
