@@ -103,6 +103,14 @@
 <integer>3</integer>
 <key>allowAudioCapture</key>
 <false/>
+<key>audioSetVolumeLevel</key>
+<true/>
+<key>audioVolumeLevel</key>
+<integer>100</integer>
+<key>audioMute</key>
+<false/>
+<key>audioControlEnabled</key>
+<false/>
 <key>allowVideoCapture</key>
 <false/>
 <key>allowVirtualMachine</key>
