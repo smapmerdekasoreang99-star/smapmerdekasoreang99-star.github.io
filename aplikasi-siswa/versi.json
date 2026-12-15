@@ -1,15 +1,15 @@
 {
-  "versi": "0.9",
-  "kode_terbaru": 9,
+  "versi": "0.10",
+  "kode_terbaru": 10,
   "kode_minimal": 7,
-  "ukuran": "42 KB",
+  "ukuran": "70 KB",
   "unduh": "https://smapmerdekasoreang99-star.github.io/aplikasi-siswa/unduh/",
-  "apk": "https://smapmerdekasoreang99-star.github.io/aplikasi-siswa/unduh/MerdekaSiswa-0.9.apk",
-  "sha256": "ea86e3a055bd91d77650d66e871c609a013382846e2ee3cd585ebf3ad93184bb",
+  "apk": "https://smapmerdekasoreang99-star.github.io/aplikasi-siswa/unduh/MerdekaSiswa-0.10.apk",
+  "sha256": "d650dc2264fe0b1a21140853bc7a3b85fc9a2403e8df775498adba6fc473be80",
   "drive": "https://drive.google.com/file/d/1SgvUs6xRxiSLPSMRZQduL-kcCbX_mVTc/view?usp=sharing",
   "catatan": [
-    "Internet terputus: aplikasi menyambung sendiri, tidak perlu ditutup",
-    "Aplikasi tidak tertutup sendiri saat memori HP penuh di tengah ujian",
-    "Perbaikan untuk HP Android 7 dan 8 yang selalu ditolak masuk"
+    "Memperbarui sendiri: cukup ketuk Perbarui sekarang, tanpa Google Drive",
+    "Pembaruan berikutnya berjalan otomatis saat aplikasi dibuka",
+    "Tetap menyambung sendiri bila internet terputus"
   ]
 }
