@@ -1,15 +1,14 @@
 {
-  "versi": "0.10",
-  "kode_terbaru": 10,
+  "versi": "0.11",
+  "kode_terbaru": 11,
   "kode_minimal": 7,
-  "ukuran": "70 KB",
+  "ukuran": "49 KB",
   "unduh": "https://smapmerdekasoreang99-star.github.io/aplikasi-siswa/unduh/",
-  "apk": "https://smapmerdekasoreang99-star.github.io/aplikasi-siswa/unduh/MerdekaSiswa-0.10.apk",
-  "sha256": "d650dc2264fe0b1a21140853bc7a3b85fc9a2403e8df775498adba6fc473be80",
+  "apk": "https://smapmerdekasoreang99-star.github.io/aplikasi-siswa/unduh/MerdekaSiswa-0.11.apk",
+  "sha256": "6ffaff93f1ecf4d8009f1da1a98f984c0c6100eb5e4629389141f4b678feee90",
   "drive": "https://drive.google.com/file/d/1SgvUs6xRxiSLPSMRZQduL-kcCbX_mVTc/view?usp=sharing",
   "catatan": [
-    "Memperbarui sendiri: cukup ketuk Perbarui sekarang, tanpa Google Drive",
-    "Pembaruan berikutnya berjalan otomatis saat aplikasi dibuka",
-    "Tetap menyambung sendiri bila internet terputus"
+    "Alarm peringatan saat keluar dari latihan kini berbunyi keras, walau volume HP sedang kecil.",
+    "Volume HP dikembalikan seperti semula sesudah alarm berhenti."
   ]
 }
