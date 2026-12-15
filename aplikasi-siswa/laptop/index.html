@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplikasi Siswa — SMA Plus Merdeka Soreang</title>
+<meta name="description" content="Aplikasi Siswa untuk laptop: sesi kelas dan ujian lewat Safe Exam Browser, serta latihan mandiri.">
+<meta name="theme-color" content="#1D2A3A">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="ikon.png">
+<link rel="stylesheet" href="/assets/dasar.css?v=1">
+<link rel="stylesheet" href="/assets/beranda.css?v=1">
+<!-- 15 Des 2026: halaman yang dibuka ikon "Aplikasi Siswa" di Desktop (dipasang Pasang-Aplikasi-Siswa.zip,
+     apk_siswa/seb/buat-pemasang.js). Gaya sama dengan beranda Aplikasi Sekolah. Ubin ujian = sebs:// berkas .seb
+     terbaru di situs, jadi halaman ini cukup diubah di sini (laptop tidak perlu memasang ulang). -->
+<style>
+.ubin .peran.seb{background:var(--gelap);color:var(--tinta-terang)}
+.tip{display:flex;gap:var(--j3);align-items:flex-start;margin:0 0 var(--j4);padding:var(--j3) var(--j4);
+  background:var(--kertas-2);border:1px solid var(--garis);border-left:4px solid var(--emas);border-radius:var(--r2);
+  font-size:var(--h-s);color:var(--tinta-2);line-height:1.55}
+.tip b{color:var(--tinta)}
+.tip a{color:var(--emas-teks);font-weight:600}
+.tip .ik{flex:none;font-size:20px;line-height:1.2}
+.kaki{display:flex;flex-wrap:wrap;gap:var(--j2) var(--j4);justify-content:space-between}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<header class="kepala">
+  <div class="kepala-isi">
+    <div class="merek"><img src="/assets/logo.png" alt="Logo SMA Plus Merdeka Soreang"><div><b>SMA Plus Merdeka</b><span>Soreang</span></div></div>
+    <h1>Aplikasi Siswa</h1>
+    <p>Pilih aplikasi yang ingin dibuka. Masuk dengan NISN; kode akses sesi diberikan guru di kelas.</p>
+  </div>
+</header>
+<main class="isi">
+  <nav class="pilih" aria-label="Jenis kegiatan">
+    <a href="#ujian" data-ke="ujian">Sesi kelas &amp; ujian</a>
+    <a href="#latihan" data-ke="latihan">Latihan mandiri</a>
+  </nav>
+
+  <section class="kelompok" id="ujian" aria-labelledby="j-ujian">
+    <h2 id="j-ujian">Sesi kelas dan ujian</h2>
+    <p>Terbuka di Safe Exam Browser (layar terkunci). Pengaturan terbaru dari sekolah terambil sendiri setiap dibuka.</p>
+    <div class="tip"><span class="ik">💡</span><span>Saat pertama kali, browser bertanya <b>"Buka Safe Exam Browser?"</b>. Centang <b>Selalu izinkan</b>, lalu klik <b>Buka</b>.
+      Tidak terjadi apa-apa? Safe Exam Browser belum terpasang: <a href="/unduh/#windows">pasang dulu di sini</a>.</span></div>
+    <ul class="ubin">
+      <li><a href="sebs://smapmerdekasoreang99-star.github.io/aplikasi-siswa/seb/matematika-dasar.seb"><img src="/matematika_dasar/assets/ikon-192.png" alt=""><span><b>Matematika Dasar</b><small>Sesi kelas Matdas: kerjakan soal hitung bertahap bersama kelompokmu.</small><span class="peran seb">Safe Exam Browser</span></span></a></li>
+      <li><a href="sebs://smapmerdekasoreang99-star.github.io/aplikasi-siswa/seb/english-reading.seb"><img src="/english_reading/assets/ikon-192.png" alt=""><span><b>English Reading</b><small>Sesi kelas membaca bahasa Inggris bersama kelompokmu.</small><span class="peran seb">Safe Exam Browser</span></span></a></li>
+      <li><a href="sebs://smapmerdekasoreang99-star.github.io/aplikasi-siswa/seb/literasi-indonesia.seb"><img src="/literasi_indonesia/assets/ikon-192.png?v=2" alt=""><span><b>Literasi Bahasa Indonesia</b><small>Sesi kelas literasi: membaca, kebahasaan, dan penalaran.</small><span class="peran seb">Safe Exam Browser</span></span></a></li>
+      <li><a href="sebs://smapmerdekasoreang99-star.github.io/aplikasi-siswa/seb/asesmen-guru.seb"><img src="/Tryout_Guru/assets/ikon-192.png" alt=""><span><b>Asesmen Guru</b><small>Ulangan dan asesmen yang dibuka guru mata pelajaran.</small><span class="peran seb">Safe Exam Browser</span></span></a></li>
+      <li><a href="sebs://smapmerdekasoreang99-star.github.io/aplikasi-siswa/seb/tryout-umum.seb"><img src="/Tryout_Guru/assets/ikon-192.png" alt=""><span><b>Tryout Umum</b><small>Tryout bersama sesuai jadwal sekolah.</small><span class="peran seb">Safe Exam Browser</span></span></a></li>
+      <li><a href="sebs://smapmerdekasoreang99-star.github.io/aplikasi-siswa/seb/asesmen-bersama.seb"><img src="/Tryout_Guru/assets/ikon-192.png" alt=""><span><b>Asesmen Bersama</b><small>PAS dan asesmen bersama: masuk sesuai ruang dan jadwal.</small><span class="peran seb">Safe Exam Browser</span></span></a></li>
+    </ul>
+  </section>
+
+  <section class="kelompok" id="latihan" aria-labelledby="j-latihan">
+    <h2 id="j-latihan">Latihan mandiri</h2>
+    <p>Terbuka di browser biasa, kapan saja di luar jam pelajaran.</p>
+    <ul class="ubin">
+      <li><a href="/matematika_dasar/" target="_blank" rel="noopener"><img src="/matematika_dasar/assets/ikon-192.png" alt=""><span><b>Matematika Dasar</b><small>Latihan hitung bertahap: selesaikan 10 soal dengan benar untuk naik level.</small><span class="peran">Browser</span></span></a></li>
+      <li><a href="/english_reading/" target="_blank" rel="noopener"><img src="/english_reading/assets/ikon-192.png" alt=""><span><b>English Reading</b><small>Dengarkan paragraf, baca sendiri, lihat koreksi per kata.</small><span class="peran">Browser</span></span></a></li>
+      <li><a href="/literasi_indonesia/" target="_blank" rel="noopener"><img src="/literasi_indonesia/assets/ikon-192.png?v=2" alt=""><span><b>Literasi Bahasa Indonesia</b><small>Latihan bertahap untuk TKA dan UTBK.</small><span class="peran">Browser</span></span></a></li>
+      <li><a href="/sarana_prasarana/?pinjam" target="_blank" rel="noopener"><img src="/sarana_prasarana/assets/ikon-192.png" alt=""><span><b>Pinjam Buku</b><small>Cari buku perpustakaan dan kirim permintaan pinjam.</small><span class="peran">Browser</span></span></a></li>
+    </ul>
+  </section>
+
+  <footer class="kaki"><span>SMA Plus Merdeka Soreang</span><a href="/unduh/">Bantuan pemasangan</a></footer>
+</main>
+<script>
+/* Tab terakhir diingat di perangkat ini; #ujian / #latihan di alamat bisa dibagikan. */
+(function(){
+  var KUNCI="aplikasi_siswa_tab",kel=["ujian","latihan"];
+  function pilih(k,simpan){
+    if(kel.indexOf(k)<0)k="ujian";
+    kel.forEach(function(x){document.getElementById(x).hidden=x!==k});
+    document.querySelectorAll(".pilih a").forEach(function(a){a.setAttribute("aria-current",a.dataset.ke===k?"true":"false")});
+    if(simpan)try{localStorage.setItem(KUNCI,k)}catch(e){}
+  }
+  var awal=location.hash.slice(1);
+  if(kel.indexOf(awal)<0)try{awal=localStorage.getItem(KUNCI)}catch(e){awal=null}
+  pilih(awal,false);
+  if(location.hash)window.addEventListener("load",function(){window.scrollTo(0,0)});
+  document.querySelectorAll(".pilih a").forEach(function(a){a.addEventListener("click",function(e){
+    e.preventDefault();history.replaceState(null,"","#"+a.dataset.ke);pilih(a.dataset.ke,true)})});
+  window.addEventListener("hashchange",function(){pilih(location.hash.slice(1),true)});
+})();
+</script>
+</body>
+</html>
