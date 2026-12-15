@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unduh Merdeka Siswa</title>
+<meta name="theme-color" content="#1f2a24">
+<link rel="icon" href="../seb/logo.png">
+<!-- Halaman unduh/perbarui Aplikasi Siswa (APK Android), 15 Des 2026. Berkas APK ada di folder ini (bukan Google Drive),
+     data versi dari ../versi.json (versi, ukuran, apk, sha256). Halaman ini dibuka dari:
+       - tombol "Perbarui Aplikasi Siswa" / "Unduh di sini" di halaman ujian (versi.json "unduh"), di Chrome maupun di dalam APK;
+       - lembar "Versi baru tersedia" di beranda APK 0.4–0.9 (MerdekaApp.bukaUnduhan → Chrome).
+     Di dalam APK: 0.10+ memperbarui sendiri (MerdekaApp.perbarui), 0.4–0.9 menyerahkan unduhan ke Chrome (bukaUnduhan),
+     0.1–0.3 tidak bisa membuka unduhan → petunjuk membuka Chrome. -->
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Roboto,sans-serif;background:#f6f4ee;color:#1d1d1b}
+header{background:#1f2a24;color:#fff;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;gap:12px}
+header img{height:56px;width:auto;flex:none}
+header .judul{height:56px;display:flex;flex-direction:column;justify-content:space-between}
+header h1{margin:0;font-size:23px;line-height:28px;font-weight:700}header p{margin:0;font-size:15px;line-height:24px;color:#e8d98a}
+main{padding:14px;max-width:560px;margin:0 auto;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.kartu{background:#fff;border:1px solid #e3dfd3;border-radius:16px;padding:16px}
+.versi{display:flex;gap:14px;align-items:center}
+.versi img{width:56px;height:56px;border-radius:14px;flex:none}
+.versi b{display:block;font-size:19px}.versi small{display:block;font-size:14px;color:#5d5d55;margin-top:2px}
+.pesan{font-size:15.5px;line-height:1.5;margin:14px 0 0}
+.pesan.lama{background:#fff4d6;border:1px solid #e3c96b;border-radius:12px;padding:10px 12px}
+.tombol{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border:0;border-radius:14px;
+  font:700 18px system-ui,-apple-system,Roboto,sans-serif;margin-top:16px;cursor:pointer;text-decoration:none;background:#1f2a24;color:#fff}
+.tombol:active{background:#2d3d34}.tombol[disabled]{opacity:.6}
+.tombol svg{width:24px;height:24px;flex:none}
+.tombol.kedua{background:#fff;color:#1f2a24;border:2px solid #1f2a24;min-height:50px;font-size:16px}
+.status{font-size:15px;margin:12px 0 0;min-height:1.4em;text-align:center;color:#33332e}
+.status.galat{color:#a33a2b}
+.alamat{font:600 16px ui-monospace,Consolas,monospace;background:#f6f4ee;border-radius:10px;padding:10px 12px;margin:10px 0 0;word-break:break-all;user-select:all}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#6b6b63;margin:22px 4px 8px}
+ol.langkah{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ol.langkah li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e3dfd3;border-radius:14px;padding:12px;font-size:15.5px;line-height:1.45}
+ol.langkah li i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:#e8d98a;color:#1f2a24;font-weight:700;display:grid;place-items:center}
+ol.langkah li small{display:block;color:#5d5d55;font-size:13.5px;margin-top:3px}
+.tiru{display:inline-block;font:600 13.5px system-ui,Roboto,sans-serif;padding:2px 8px;border-radius:6px;background:#1f6b3d;color:#fff;white-space:nowrap}
+details{background:#fff;border:1px solid #e3dfd3;border-radius:14px;padding:12px 14px;margin-top:10px}
+summary{font-weight:600;cursor:pointer;font-size:15px}
+details p{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:#33332e}
+a{color:#1f5a8a}
+[hidden]{display:none!important}
+footer{font-size:12px;color:#8a8a80;text-align:center;padding:18px}
+</style></head><body>
+<header><img src="../seb/logo.png" alt="Logo SMA Plus Merdeka Soreang"><div class="judul"><h1>Merdeka Siswa</h1><p>SMA Plus Merdeka Soreang</p></div></header>
+<main>
+<section class="kartu">
+  <div class="versi"><img src="../seb/logo.png" alt=""><div><b id="judul">Merdeka Siswa</b><small id="sub">Aplikasi siswa untuk HP Android</small></div></div>
+  <p class="pesan" id="pesan">Memuat info versi terbaru…</p>
+  <p class="alamat" id="alamat" hidden></p>
+  <button class="tombol" id="tombol" type="button" hidden></button>
+  <a class="tombol" id="tautan" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span id="tautan-teks">Unduh</span></a>
+  <button class="tombol kedua" id="tombol2" type="button" hidden></button>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+</section>
+
+<div id="bagian-langkah" hidden>
+<h2 id="judul-langkah">Langkahnya</h2>
+<ol class="langkah" id="langkah"></ol>
+</div>
+
+<div id="bagian-bantuan" hidden>
+<h2>Ada masalah?</h2>
+<details><summary>Muncul “Diblokir oleh Play Protect” atau “Aplikasi tidak aman”</summary>
+<p>Ketuk <b>Detail lainnya</b> (atau tanda panah kecil), lalu <b>Tetap instal</b>. Aplikasi ini dari sekolah, tidak ada di Play Store, jadi Google selalu memberi peringatan ini.</p></details>
+<details><summary>Diminta “Instal aplikasi tidak dikenal”</summary>
+<p>Ketuk <b>Setelan</b>, nyalakan <b>Izinkan dari sumber ini</b>, lalu tekan tombol kembali. Pemasangan berlanjut sendiri.</p></details>
+<details><summary>Sudah dipasang, tetapi di bawah beranda masih tertulis versi lama</summary>
+<p>Yang terbuka adalah berkas lama di HP. Buka Chrome, ketuk <b>⋮ → Download</b>, lalu ketuk berkas bernama <b id="nama-berkas">MerdekaSiswa-…apk</b> (yang paling atas). Hapus berkas MerdekaSiswa lain di folder Download supaya tidak tertukar.</p></details>
+<details><summary>Muncul “Aplikasi tidak terpasang” atau “Paket bentrok”</summary>
+<p>Pastikan ruang penyimpanan HP cukup. Bila masih gagal: tekan lama ikon Merdeka Siswa → <b>Copot/Uninstall</b>, lalu pasang lagi berkas yang baru diunduh. Tidak ada data yang hilang; jawaban dan nilai tersimpan di server sekolah.</p></details>
+<p style="font-size:13.5px;color:#6b6b63;margin:14px 4px 0">Masih belum bisa? Tanyakan ke guru atau operator sekolah.</p>
+</div>
+</main>
+<footer>Aplikasi Siswa · SMA Plus Merdeka Soreang</footer>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const ALAMAT_PENDEK=location.host+"/aplikasi-siswa/unduh";
+const A=window.MerdekaApp||null;
+const ua=navigator.userAgent;
+const android=/Android/i.test(ua), ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+let versiHP="";try{versiHP=A&&typeof A.versi==="function"?String(A.versi()):""}catch(e){}
+if(!versiHP){const m=ua.match(/MerdekaSiswa\/([\w.]+)/);if(m)versiHP=m[1]}
+const diAplikasi=!!A||/MerdekaSiswa\//.test(ua);
+let kodeHP=0;try{kodeHP=A&&typeof A.kode==="function"?+A.kode()||0:0}catch(e){}
+
+const ikonUnduh='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>';
+function langkah(judul,butir){$("judul-langkah").textContent=judul;
+  $("langkah").innerHTML=butir.map((t,i)=>"<li><i>"+(i+1)+"</i><span>"+t+"</span></li>").join("");$("bagian-langkah").hidden=false}
+function status(t,galat){const s=$("status");s.textContent=t||"";s.classList.toggle("galat",!!galat)}
+function salin(teks,btn){const ok=()=>{btn.textContent="Alamat tersalin ✓";setTimeout(()=>{btn.textContent="Salin alamat"},2500)};
+  try{navigator.clipboard.writeText(teks).then(ok,cadangan)}catch(e){cadangan()}
+  function cadangan(){const t=document.createElement("textarea");t.value=teks;document.body.append(t);t.select();
+    try{document.execCommand("copy");ok()}catch(e){}t.remove()}}
+
+const L_PASANG=[ // sesudah berkas terunduh (di Chrome)
+  'Bila Chrome bertanya “File ini dapat membahayakan perangkat”, ketuk <span class="tiru">Tetap download</span>.',
+  'Ketuk <span class="tiru">Buka</span> pada kotak di bawah layar (atau pada pemberitahuan unduhan).<small>Bila diminta izin “Instal aplikasi tidak dikenal”, nyalakan untuk Chrome lalu tekan kembali.</small>',
+  'Ketuk <span class="tiru">Perbarui</span> atau <span class="tiru">Instal</span>.<small>Muncul peringatan Play Protect? Ketuk Detail lainnya → Tetap instal.</small>',
+  'Buka <b>Merdeka Siswa</b> dari layar HP. Di bagian bawah beranda harus tertulis versi terbaru.'];
+
+function tampil(v){
+  const ver=String(v.versi||""), apk=String(v.apk||""), nama=apk.split("/").pop()||"MerdekaSiswa.apk";
+  $("judul").textContent="Merdeka Siswa "+ver;
+  $("sub").textContent="Versi terbaru"+(v.ukuran?" · "+v.ukuran:"")+" · untuk HP Android";
+  $("nama-berkas").textContent=nama;
+  const versiBaru=kodeHP&&+v.kode_terbaru?kodeHP>=+v.kode_terbaru:(versiHP&&versiHP===ver);
+
+  if(ios||(!android&&!diAplikasi)){            // iPhone / laptop
+    $("pesan").innerHTML="Merdeka Siswa hanya untuk <b>HP Android</b>. Di "+(ios?"iPhone/iPad":"laptop atau komputer")+
+      " pakai <b>Safe Exam Browser</b>.";
+    const t=$("tautan");t.href="../seb/";t.removeAttribute("download");$("tautan-teks").textContent="Buka halaman Safe Exam Browser";t.hidden=false;
+    t.querySelector("svg").remove();return}
+
+  if(diAplikasi&&versiBaru){
+    $("pesan").innerHTML="Aplikasi di HP ini sudah versi terbaru (<b>"+versiHP+"</b>). Tidak perlu diperbarui.";
+    const b=$("tombol");b.textContent="Kembali ke beranda";b.hidden=false;b.onclick=()=>{try{A.beranda()}catch(e){location.href="/"}};return}
+
+  if(A&&typeof A.perbarui==="function"&&apk&&v.sha256){   // 0.10+: memperbarui sendiri
+    $("pesan").innerHTML="Aplikasi di HP ini versi <b>"+(versiHP||"lama")+"</b>. Ketuk tombol di bawah; aplikasi mengunduh dan memasang versi "+ver+" sendiri.";
+    const b=$("tombol");b.innerHTML=ikonUnduh+"<span>Perbarui sekarang</span>";b.hidden=false;
+    b.onclick=()=>{b.disabled=true;status("Menyiapkan…");try{A.perbarui(new URL(apk,location.href).href,String(v.sha256),+v.kode_terbaru||0)}catch(e){b.disabled=false;status("Gagal memulai. Coba lagi.",true)}};
+    window.statusPembaruan=(jenis,isi)=>{
+      if(jenis==="unduh")status("Mengunduh… "+isi+"%");
+      else if(jenis==="periksa")status("Memeriksa berkas…");
+      else if(jenis==="izin")status("Nyalakan “Izinkan dari sumber ini”, lalu tekan kembali.");
+      else if(jenis==="pasang")status("Ketuk Perbarui / Instal pada pertanyaan Android. Aplikasi akan tertutup sebentar, lalu buka lagi.");
+      else if(jenis==="selesai")status("Terpasang. Buka lagi Merdeka Siswa dari layar HP.");
+      else {b.disabled=false;status(isi||"Pembaruan gagal. Coba lagi.",true)}};
+    $("bagian-bantuan").hidden=false;return}
+
+  if(A&&typeof A.bukaUnduhan==="function"&&apk){       // 0.4–0.9: Chrome yang mengunduh
+    $("pesan").innerHTML="Aplikasi di HP ini masih versi <b>"+(versiHP||"lama")+"</b>. Ketuk tombol di bawah: <b>Chrome</b> terbuka dan langsung mengunduh versi "+ver+".";
+    const b=$("tombol");b.innerHTML=ikonUnduh+"<span>Unduh versi "+ver+"</span>";b.hidden=false;
+    b.onclick=()=>{try{A.bukaUnduhan(new URL(apk,location.href).href);status("Chrome dibuka. Ikuti langkah di bawah.")}catch(e){status("Chrome tidak bisa dibuka. Buka Chrome sendiri, lalu ketik alamat "+ALAMAT_PENDEK,true)}};
+    langkah("Sesudah Chrome terbuka",L_PASANG);$("bagian-bantuan").hidden=false;return}
+
+  if(diAplikasi){                                         // 0.1–0.3: tidak bisa membuka unduhan
+    $("pesan").className="pesan lama";
+    $("pesan").innerHTML="Aplikasi di HP ini versi lama sekali"+(versiHP?" (<b>"+versiHP+"</b>)":"")+" dan tidak bisa mengunduh sendiri. Buka <b>Chrome</b>, lalu ketik alamat ini:";
+    $("alamat").textContent=ALAMAT_PENDEK;$("alamat").hidden=false;
+    const b=$("tombol2");b.textContent="Salin alamat";b.hidden=false;b.onclick=()=>salin("https://"+ALAMAT_PENDEK,b);
+    langkah("Langkahnya",['Tutup Merdeka Siswa, lalu buka <b>Chrome</b>.','Ketuk kolom alamat di atas, ketik (atau tempel) alamat di atas, lalu ketuk Enter.',
+      'Ketuk <span class="tiru">Unduh Merdeka Siswa '+ver+'</span>, lalu ikuti langkah di halaman itu.']);
+    $("bagian-bantuan").hidden=false;return}
+
+  // Chrome / peramban di HP Android
+  $("pesan").innerHTML="Sudah punya Merdeka Siswa versi lama? <b>Tidak perlu dihapus</b>: pasang berkas ini dan versi lama langsung diperbarui.";
+  const t=$("tautan");t.href=apk;t.setAttribute("download",nama);$("tautan-teks").textContent="Unduh Merdeka Siswa "+ver;t.hidden=false;
+  t.onclick=()=>status("Mengunduh "+nama+"… ikuti langkah di bawah.");
+  langkah("Sesudah mengetuk Unduh",L_PASANG);$("bagian-bantuan").hidden=false;
+}
+
+fetch("../versi.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(tampil).catch(()=>{
+  $("pesan").className="pesan lama";$("pesan").textContent="Info versi tidak bisa dimuat. Periksa internet, lalu muat ulang halaman ini.";
+  const b=$("tombol");b.textContent="Muat ulang";b.hidden=false;b.onclick=()=>location.reload()});
+})();
+</script>
+</body></html>
