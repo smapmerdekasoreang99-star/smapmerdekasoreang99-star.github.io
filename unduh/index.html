@@ -1,11 +1,145 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Unduh Merdeka Siswa</title>
-<!-- Alamat pendek (15 Des 2026): …github.io/unduh → halaman unduh Aplikasi Siswa. Dipakai di QR & lembar panduan. -->
-<meta http-equiv="refresh" content="0; url=/aplikasi-siswa/unduh/">
-<link rel="canonical" href="/aplikasi-siswa/unduh/">
-<script>location.replace("/aplikasi-siswa/unduh/"+location.hash)</script>
-</head><body style="font-family:system-ui,sans-serif;padding:24px">
-<p>Membuka halaman unduh… Bila tidak terbuka, <a href="/aplikasi-siswa/unduh/">ketuk di sini</a>.</p>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unduh Aplikasi Siswa Merdeka</title>
+<meta name="theme-color" content="#1f2a24">
+<link rel="icon" href="/aplikasi-siswa/seb/logo.png">
+<!-- Alamat pendek tunggal …github.io/unduh (15 Des 2026): semua perangkat & panduan di satu halaman.
+     Dipakai di QR & "Panduan Pemasangan Aplikasi Siswa Merdeka". Kartu perangkat yang cocok dibuka & diletakkan paling atas.
+     Android → /aplikasi-siswa/unduh/ (unduh/perbarui APK); iPhone/iPad/Windows/Mac → Safe Exam Browser + /aplikasi-siswa/seb/.
+     Panduan (PDF & Word) ada di folder ini. -->
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Roboto,sans-serif;background:#f6f4ee;color:#1d1d1b}
+header{background:#1f2a24;color:#fff;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;gap:12px}
+header img{height:56px;width:auto;flex:none}
+header .judul{height:56px;display:flex;flex-direction:column;justify-content:space-between}
+header h1{margin:0;font-size:23px;line-height:28px;font-weight:700}header p{margin:0;font-size:15px;line-height:24px;color:#e8d98a}
+main{padding:14px;max-width:600px;margin:0 auto;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#6b6b63;margin:22px 4px 8px}
+.ket{font-size:14.5px;color:#4d4d46;margin:4px 4px 0;line-height:1.45}
+#perangkat{display:grid;gap:10px}
+details.alat{background:#fff;border:1px solid #e3dfd3;border-radius:16px;padding:0;overflow:hidden}
+details.alat[open]{border-color:#1f2a24}
+details.alat>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+details.alat>summary::-webkit-details-marker{display:none}
+summary .ikon{font-size:26px;width:34px;text-align:center;flex:none}
+summary b{display:block;font-size:17px}summary small{display:block;font-size:13.5px;color:#5d5d55;margin-top:1px}
+summary span.t{flex:1;min-width:0}
+summary .panah{flex:none;color:#8a8a80;transition:transform .15s}
+details.alat[open] .panah{transform:rotate(90deg)}
+.milikmu{display:none;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#e8d98a;color:#1f2a24;margin-left:6px;vertical-align:2px}
+details.cocok .milikmu{display:inline-block}
+.isi{padding:0 16px 16px}
+ol{margin:4px 0 0;padding-left:22px;font-size:15px;line-height:1.5}ol li{margin:6px 0}
+.tombol{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:14px;
+  font:700 16.5px system-ui,-apple-system,Roboto,sans-serif;margin-top:10px;text-decoration:none;background:#1f2a24;color:#fff;padding:8px 12px;text-align:center}
+.tombol:active{background:#2d3d34}
+.tombol.kedua{background:#fff;color:#1f2a24;border:2px solid #1f2a24}
+.nomor{flex:none;width:24px;height:24px;border-radius:50%;background:#e8d98a;color:#1f2a24;font-size:14px;display:grid;place-items:center}
+.kedua .nomor{background:#1f2a24;color:#e8d98a}
+.catat{background:#fff4d6;border:1px solid #e3c96b;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;margin-top:12px}
+.panduan{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panduan .tombol{margin-top:0}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e3dfd3;border-radius:14px;overflow:hidden;font-size:14px}
+td{padding:9px 12px;border-top:1px solid #eee9dc;vertical-align:top}tr:first-child td{border-top:0}
+td:first-child{color:#5d5d55;width:38%}td a{color:#1f5a8a;word-break:break-all}
+footer{font-size:12px;color:#8a8a80;text-align:center;padding:18px}
+</style></head><body>
+<header><img src="/aplikasi-siswa/seb/logo.png" alt="Logo SMA Plus Merdeka Soreang"><div class="judul"><h1>Aplikasi Siswa Merdeka</h1><p>SMA Plus Merdeka Soreang</p></div></header>
+<main>
+<p class="ket">Untuk sesi kelas, ujian, dan latihan mandiri. Pilih perangkatmu; yang bertanda <b>Perangkatmu</b> sudah dikenali otomatis.</p>
+
+<h2>Pasang sesuai perangkat</h2>
+<div id="perangkat">
+
+<details class="alat" id="android">
+ <summary><span class="ikon">🤖</span><span class="t"><b>HP / tablet Android <em class="milikmu">Perangkatmu</em></b><small>Aplikasi Merdeka Siswa dari situs sekolah</small></span><span class="panah">›</span></summary>
+ <div class="isi">
+  <a class="tombol" href="/aplikasi-siswa/unduh/">Unduh / perbarui Merdeka Siswa</a>
+  <ol>
+   <li>Buka halaman ini di <b>Chrome</b>, ketuk tombol di atas, lalu <b>Unduh</b>.</li>
+   <li>Ketuk <b>Buka → Instal</b>. Bila diminta, nyalakan <b>Izinkan dari sumber ini</b>.</li>
+   <li>Peringatan Play Protect? Ketuk <b>Detail lainnya → Tetap instal</b>.</li>
+   <li>Buka <b>Merdeka Siswa</b> dari layar HP. Sesi kelas, ujian, dan latihan semuanya di sana.</li>
+  </ol>
+  <div class="catat">Sudah terpasang? Tidak perlu dihapus. Bila muncul <b>Versi baru tersedia</b>, ketuk <b>Perbarui sekarang</b>.</div>
+ </div>
+</details>
+
+<details class="alat" id="ios">
+ <summary><span class="ikon">📱</span><span class="t"><b>iPhone &amp; iPad <em class="milikmu">Perangkatmu</em></b><small>Safe Exam Browser dari App Store</small></span><span class="panah">›</span></summary>
+ <div class="isi">
+  <a class="tombol" href="https://apps.apple.com/app/safeexambrowser/id1155002964"><span class="nomor">1</span>Pasang dari App Store</a>
+  <a class="tombol kedua" href="/aplikasi-siswa/seb/"><span class="nomor">2</span>Buka aplikasi sekolah</a>
+  <ol>
+   <li>Pasang <b>SafeExamBrowser</b> (pengembang ETH Zürich, gratis).</li>
+   <li>Buka <b>aplikasi sekolah</b> di Safari, lalu <b>Bagikan → Tambahkan ke Layar Utama</b> agar ada ikonnya.</li>
+   <li>Saat sesi: ketuk ikon itu, pilih aplikasinya, lalu ketuk <b>Buka</b> bila ditanya membuka SafeExamBrowser.</li>
+  </ol>
+  <div class="catat">Di iPad, halaman aplikasi sekolah kadang menulis “untuk laptop”. Abaikan: tetap pakai SafeExamBrowser dari App Store.</div>
+ </div>
+</details>
+
+<details class="alat" id="windows">
+ <summary><span class="ikon">💻</span><span class="t"><b>Laptop / PC Windows <em class="milikmu">Perangkatmu</em></b><small>Safe Exam Browser versi 3 atau lebih baru</small></span><span class="panah">›</span></summary>
+ <div class="isi">
+  <a class="tombol" href="https://safeexambrowser.org/download_en.html"><span class="nomor">1</span>Unduh SEB, pilih Windows</a>
+  <a class="tombol kedua" href="/aplikasi-siswa/seb/"><span class="nomor">2</span>Buka aplikasi sekolah</a>
+  <ol>
+   <li>Pasang Safe Exam Browser (perlu izin administrator; laptop sekolah: minta operator).</li>
+   <li>Buka <b>aplikasi sekolah</b> di Chrome/Edge, simpan sebagai bookmark.</li>
+   <li>Saat sesi: klik aplikasinya, lalu <b>Buka</b> bila browser bertanya.</li>
+  </ol>
+  <a class="tombol kedua" href="/aplikasi-siswa/seb/Aplikasi-Siswa-Merdeka.zip">Cara lain: folder untuk Desktop (ZIP)</a>
+ </div>
+</details>
+
+<details class="alat" id="mac">
+ <summary><span class="ikon">🖥️</span><span class="t"><b>Mac (MacBook / iMac) <em class="milikmu">Perangkatmu</em></b><small>Safe Exam Browser versi 3 atau lebih baru</small></span><span class="panah">›</span></summary>
+ <div class="isi">
+  <a class="tombol" href="https://safeexambrowser.org/download_en.html"><span class="nomor">1</span>Unduh SEB, pilih macOS</a>
+  <a class="tombol kedua" href="/aplikasi-siswa/seb/"><span class="nomor">2</span>Buka aplikasi sekolah</a>
+  <ol>
+   <li>Buka berkas <b>.dmg</b>, seret Safe Exam Browser ke <b>Applications</b>, buka sekali lalu tutup.</li>
+   <li>Buka <b>aplikasi sekolah</b> di Safari, simpan sebagai bookmark.</li>
+   <li>Saat sesi: klik aplikasinya, lalu <b>Izinkan</b> bila browser bertanya.</li>
+  </ol>
+ </div>
+</details>
+</div>
+
+<h2>Panduan lengkap</h2>
+<div class="panduan">
+ <a class="tombol" href="Panduan-Aplikasi-Siswa-Merdeka.pdf">Panduan (PDF)</a>
+ <a class="tombol kedua" href="Panduan-Aplikasi-Siswa-Merdeka.docx">Panduan (Word)</a>
+</div>
+<p class="ket">7 halaman: langkah per perangkat, aturan saat ujian, cara memperbarui, dan masalah yang sering terjadi.</p>
+
+<h2>Semua alamat</h2>
+<table>
+ <tr><td>Halaman ini</td><td><a href="/unduh/" class="tulis">/unduh</a></td></tr>
+ <tr><td>Merdeka Siswa (Android)</td><td><a href="/aplikasi-siswa/unduh/" class="tulis">/aplikasi-siswa/unduh/</a></td></tr>
+ <tr><td>Aplikasi sekolah lewat Safe Exam Browser</td><td><a href="/aplikasi-siswa/seb/" class="tulis">/aplikasi-siswa/seb/</a></td></tr>
+ <tr><td>SafeExamBrowser iPhone/iPad</td><td><a href="https://apps.apple.com/app/safeexambrowser/id1155002964">apps.apple.com/app/safeexambrowser</a></td></tr>
+ <tr><td>Safe Exam Browser Windows/Mac</td><td><a href="https://safeexambrowser.org/download_en.html">safeexambrowser.org</a></td></tr>
+</table>
+<p class="ket" style="margin-top:12px">Unduh hanya dari alamat di atas. Panduan dan QR lama yang mengarah ke Google Drive tidak dipakai lagi. Masih belum bisa? Tanyakan ke guru atau operator sekolah.</p>
+</main>
+<footer>Aplikasi Siswa · SMA Plus Merdeka Soreang</footer>
+<script>
+(function(){
+ // Tautan lama /unduh#… tetap diteruskan ke halaman unduh APK (dulu alamat ini langsung ke sana).
+ if (location.hash.length > 1) { location.replace("/aplikasi-siswa/unduh/" + location.hash); return; }
+ var ua = navigator.userAgent, id = null;
+ if (/Android/i.test(ua)) id = "android";
+ else if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) id = "ios";
+ else if (/Macintosh|Mac OS X/.test(ua)) id = "mac";
+ else if (/Windows/.test(ua)) id = "windows";
+ // Alamat ditulis lengkap (host situs) agar mudah dicatat.
+ document.querySelectorAll("a.tulis").forEach(function(a){ a.textContent = location.host + a.getAttribute("href"); });
+ if (!id) return;
+ var el = document.getElementById(id), wadah = document.getElementById("perangkat");
+ el.classList.add("cocok"); el.open = true; wadah.insertBefore(el, wadah.firstChild);
+})();
+</script>
 </body></html>
